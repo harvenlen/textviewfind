@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="جست‌وجو و مطالعه فایل‌های PDF">
+  <title>کتابخانه PDF</title><link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<header class="top"><div><div class="eyebrow">PDF LIBRARY</div><h1>کتابخانه اسناد</h1><p>همه فایل‌های PDF را یک‌جا ببینید، بخوانید و جست‌وجو کنید.</p></div><div class="count" id="fileCount">در حال بارگذاری…</div></header>
+<main>
+<section class="panel search-panel">
+  <label class="main-label" for="query">جست‌وجو در متن تمام PDFها</label>
+  <div class="searchline"><input id="query" type="search" placeholder="عبارت یا کلمه موردنظر را بنویسید…" autocomplete="off"><button id="searchBtn">جست‌وجو</button></div>
+  <div class="filters">
+    <label>نوع جست‌وجو<select id="mode"><option value="phrase">عبارت دقیق</option><option value="all">تمام کلمات (AND)</option><option value="any">حداقل یکی از کلمات (OR)</option><option value="exact">تطبیق دقیق کلمه</option></select></label>
+    <label>محدوده فایل<select id="fileFilter"><option value="">همه فایل‌ها</option></select></label>
+    <label>صفحه از<input id="pageFrom" type="number" min="1" placeholder="۱"></label>
+    <label>تا صفحه<input id="pageTo" type="number" min="1" placeholder="آخر"></label>
+  </div>
+  <div class="checks">
+    <label><input id="caseSensitive" type="checkbox"> حساس به حروف بزرگ/کوچک</label>
+    <label><input id="wholeWord" type="checkbox"> فقط کلمه کامل</label>
+    <label><input id="showAll" type="checkbox"> نمایش همه تطبیق‌ها (نه فقط چند نتیجه اول)</label>
+  </div>
+  <div class="hint" id="status">PDFها هنگام اولین جست‌وجو در مرورگر استخراج و ایندکس می‌شوند؛ ممکن است کمی زمان ببرد.</div>
+</section>
+<section class="layout">
+  <aside class="panel sidebar"><div class="side-head"><h2>فایل‌ها</h2><span id="sideCount">۰</span></div><input id="fileSearch" type="search" placeholder="فیلتر نام فایل…"><div id="fileList" class="file-list"></div></aside>
+  <section class="results"><div class="results-head"><h2>نتایج جست‌وجو</h2><span id="resultCount">هنوز جست‌وجویی انجام نشده</span></div><div id="results"></div></section>
+</section>
+<section class="panel reader" id="reader" hidden><div class="reader-head"><div><h2 id="readerTitle">نمایش PDF</h2><span id="pageInfo"></span></div><div class="reader-actions"><button id="prevPage" class="secondary">قبلی</button><button id="nextPage" class="secondary">بعدی</button><a id="openPdf" class="secondary linkbtn" target="_blank" rel="noopener">باز کردن فایل</a><button id="closeReader" class="secondary">بستن</button></div></div><canvas id="pdfCanvas"></canvas></section>
+</main><footer>میزبانی‌شده با GitHub Pages · جست‌وجو در مرورگر شما انجام می‌شود.</footer>
+<script src="app.js"></script>
+</body></html>
